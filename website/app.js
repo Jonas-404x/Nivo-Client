@@ -102,6 +102,24 @@ document.addEventListener("click", (event) => {
   if (!event.target.closest(".nav")) closeMenu();
 });
 
+// An important notice (e.g. "Wichtig: …") stands out as a callout inside the release card.
+function markImportantHighlight() {
+  document.querySelectorAll("#release-highlights li").forEach((item) => {
+    item.classList.toggle("is-important", /^(Wichtig|Important)\b/.test(item.textContent.trim()));
+  });
+}
+document.addEventListener("nivo-language-change", markImportantHighlight);
+markImportantHighlight();
+// Datumsangaben im Versionsverlauf folgen der gewählten Sprache.
+function formatTimelineDates() {
+  document.querySelectorAll("time[data-date]").forEach((node) => {
+    const date = new Date(node.dataset.date);
+    if (!Number.isNaN(date.getTime()))
+      node.textContent = date.toLocaleDateString(window.NivoSiteLanguage?.locale ?? "de-DE", { day: "numeric", month: "long", year: "numeric" });
+  });
+}
+document.addEventListener("nivo-language-change", formatTimelineDates);
+formatTimelineDates();
 let release;
 let pendingRelease;
 let lastCheck = 0;
@@ -202,10 +220,11 @@ function refreshRelease() {
         }),
       );
       list.parentElement.hidden = !highlights.length;
+      markImportantHighlight();
       const overview=document.querySelector("#latest-release-notes");
       if(overview)overview.replaceChildren(...highlights.map(text=>{const li=document.createElement("li");li.textContent=text;return li;}));
       const date=document.querySelector("#release-date");
-      if(date&&data.publishedAt&&!Number.isNaN(Date.parse(data.publishedAt)))date.textContent=new Date(data.publishedAt).toLocaleDateString(window.NivoSiteLanguage?.locale??"de-DE",{day:"numeric",month:"long",year:"numeric"});
+      if(date&&data.publishedAt&&!Number.isNaN(Date.parse(data.publishedAt))){date.dataset.date=data.publishedAt;date.setAttribute("datetime",data.publishedAt);formatTimelineDates();}
     } catch {
       checksum.textContent = "Prüfsumme momentan nicht verfügbar.";
     } finally {
@@ -262,7 +281,20 @@ copyButton.addEventListener("click", async () => {
 
 if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
  const observer=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){entry.target.classList.add('reveal-visible');observer.unobserve(entry.target);}},{threshold:.08});
- document.querySelectorAll('.feature-section,.community,.development,#download,.intro-strip,.faq,.why-section,.identity-section,.versions-section').forEach(el=>{el.classList.add('reveal-ready');observer.observe(el);});
+ document.querySelectorAll('.feature-section,.community,.development,#download,.intro-strip,.faq,.why-section,.identity-section,.versions-section,.release-overview').forEach(el=>{el.classList.add('reveal-ready');observer.observe(el);});
+}
+
+// Fester Download-Button (nur schmale Fenster): erscheint nach dem Hero und verschwindet beim Download-Bereich.
+{
+ const sticky=document.querySelector('.sticky-download');
+ const heroButton=document.querySelector('.hero-actions .button.primary');
+ const downloadSection=document.querySelector('#download');
+ if(sticky&&heroButton&&downloadSection&&'IntersectionObserver' in window){
+  const seen={hero:true,download:false};
+  const sync=()=>sticky.classList.toggle('is-visible',!seen.hero&&!seen.download);
+  const watch=(node,key)=>new IntersectionObserver(entries=>{seen[key]=entries[entries.length-1].isIntersecting;sync();}).observe(node);
+  watch(heroButton,'hero');watch(downloadSection,'download');
+ }
 }
 
 const navShell=document.querySelector('.nav-shell');
@@ -276,6 +308,29 @@ if(navShell){
 const lightbox=document.querySelector('.screenshot-lightbox');
 let screenshotTrigger;
 let lightboxScrollY=0;
+// Alle Screenshots in Reihenfolge der Funktionen: Pfeiltasten und Pfeil-Schaltflächen blättern darin.
+const gallery=[
+ {file:'launcher-overview-081.png',ratio:1.5,alt:'Nivo Launcher mit Instanzen, Modsuche, Banner, Skins und Cosmetics. Beispieldaten statt privater Kontonamen.'},
+ ...['instances','mods','essentials','banners','profile','ingame'].map(key=>{
+  const file=featureContent[key].html.match(/assets\/([^"]+)"/)[1];
+  return {file,alt:featureContent[key].html.match(/alt="([^"]+)"/)[1],style:cropStyle(file)};
+ })
+];
+let galleryIndex=0;
+const galleryText=value=>window.NivoSiteLanguage?.text?window.NivoSiteLanguage.text(value):value;
+function showGalleryImage(index,animate=true){
+ galleryIndex=(index+gallery.length)%gallery.length;
+ const item=gallery[galleryIndex];
+ const frame=lightbox.querySelector('.lightbox-capture');
+ const image=lightbox.querySelector('img');
+ frame.style.cssText=item.style||`--capture-ratio:${item.ratio||1.5};`;
+ image.src=`/assets/${item.file}`;
+ image.alt=galleryText(item.alt);
+ lightbox.querySelector('p').textContent=image.alt;
+ lightbox.querySelector('.lightbox-count').textContent=`${galleryIndex+1} / ${gallery.length}`;
+ if(animate&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches)frame.animate?.([{opacity:0.2},{opacity:1}],{duration:200,easing:'ease-out'});
+ for(const near of [galleryIndex-1,galleryIndex+1]){const n=gallery[(near+gallery.length)%gallery.length];new Image().src=`/assets/${n.file}`;}
+}
 document.addEventListener('click',event=>{
  const trigger=event.target.closest('[data-enlarge]');
  if(!trigger||!lightbox)return;
@@ -283,12 +338,9 @@ document.addEventListener('click',event=>{
  const source=trigger.querySelector('img');if(!source)return;
  screenshotTrigger=trigger;
  lightboxScrollY=window.scrollY;
- const frame=lightbox.querySelector('.lightbox-capture');
- frame.style.cssText=trigger.style.cssText;
- if(!frame.style.getPropertyValue('--capture-ratio'))frame.style.setProperty('--capture-ratio',String(source.naturalWidth/source.naturalHeight||1.5));
- lightbox.querySelector('img').src=source.src;
- lightbox.querySelector('img').alt=source.alt;
- lightbox.querySelector('p').textContent=source.alt;
+ const file=new URL(source.getAttribute('src'),location.href).pathname.split('/').pop();
+ const found=gallery.findIndex(item=>item.file===file);
+ showGalleryImage(found<0?0:found,false);
  lightbox.showModal();
  document.body.style.overflow='hidden';
  document.body.style.position='fixed';
@@ -297,6 +349,23 @@ document.addEventListener('click',event=>{
  document.body.style.right='0';
 });
 lightbox?.querySelector('.lightbox-close').addEventListener('click',()=>lightbox.close());
+lightbox?.querySelector('.lightbox-prev').addEventListener('click',()=>showGalleryImage(galleryIndex-1));
+lightbox?.querySelector('.lightbox-next').addEventListener('click',()=>showGalleryImage(galleryIndex+1));
+lightbox?.addEventListener('keydown',event=>{
+ if(event.key==='ArrowLeft'){event.preventDefault();showGalleryImage(galleryIndex-1);}
+ else if(event.key==='ArrowRight'){event.preventDefault();showGalleryImage(galleryIndex+1);}
+ else if(event.key==='Home'){event.preventDefault();showGalleryImage(0);}
+ else if(event.key==='End'){event.preventDefault();showGalleryImage(gallery.length-1);}
+});
+{ // Wischen auf Touchgeräten
+ let startX=null;
+ lightbox?.addEventListener('pointerdown',event=>{startX=event.pointerType==='touch'?event.clientX:null;});
+ lightbox?.addEventListener('pointerup',event=>{
+  if(startX===null)return;
+  const dx=event.clientX-startX;startX=null;
+  if(Math.abs(dx)>60)showGalleryImage(galleryIndex+(dx<0?1:-1));
+ });
+}
 lightbox?.addEventListener('click',event=>{if(event.target===lightbox)lightbox.close();});
 lightbox?.addEventListener('close',()=>{
  document.body.style.overflow='';
@@ -311,7 +380,7 @@ lightbox?.addEventListener('close',()=>{
 // Soft accordion open/close for FAQ + checksum (keeps native <details> working).
 (() => {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  document.querySelectorAll(".faq-list details, details.checksum").forEach((details) => {
+  document.querySelectorAll(".faq-list details, details.checksum, details.timeline-details").forEach((details) => {
     const body = details.querySelector(".details-body");
     if (!body) return;
     let animating = false;

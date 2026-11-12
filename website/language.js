@@ -31,12 +31,17 @@
   const elements=root.nodeType===1?[root,...root.querySelectorAll('*')]:[];
   for(const el of elements)for(const attr of ['alt','aria-label','title','placeholder'])if(el.hasAttribute(attr)){const value=el.getAttribute(attr),next=translate(el,attr,value);if(value!==next)el.setAttribute(attr,next);}
  }
- const select=document.createElement('select');select.className='language-choice';select.setAttribute('aria-label','Language / Sprache');for(const code of ['de','en']){const option=document.createElement('option');option.value=code;option.textContent=code.toUpperCase();select.append(option);}select.value=language;
+ // Zwei Sprachen: ein Segment-Schalter statt Browser-Dropdown (kein Aufklappmenü nötig).
+ const select=document.createElement('div');select.className='language-choice';select.setAttribute('role','group');select.setAttribute('aria-label','Language / Sprache');const choices=[];for(const [code,name] of [['de','Deutsch'],['en','English']]){const button=document.createElement('button');button.type='button';button.dataset.language=code;button.setAttribute('lang',code);button.setAttribute('aria-label',name);button.textContent=code.toUpperCase();select.append(button);choices.push(button);}
  const nav=document.querySelector('.nav');if(nav)nav.insertBefore(select,nav.querySelector('.nav-download'));else document.querySelector('main')?.prepend(select);
  const originalTitle=document.title;
  const descriptions=[...document.querySelectorAll('meta[name="description"],meta[property="og:title"],meta[property="og:description"]')].map(el=>[el,el.content]);
- function update(){document.documentElement.lang=language;document.title=text(originalTitle);for(const[el,source]of descriptions)el.content=text(source);select.value=language;apply();document.dispatchEvent(new CustomEvent('nivo-language-change'));}
- select.addEventListener('change',()=>{language=select.value;try{localStorage.setItem('nivo-language',language);}catch{}update();});
+ function update(){document.documentElement.lang=language;document.title=text(originalTitle);for(const[el,source]of descriptions)el.content=text(source);select.dataset.active=language;for(const b of choices)b.setAttribute('aria-pressed',String(b.dataset.language===language));apply();document.dispatchEvent(new CustomEvent('nivo-language-change'));}
+ select.addEventListener('click',event=>{const button=event.target.closest('button[data-language]');if(!button||button.dataset.language===language)return;language=button.dataset.language;try{localStorage.setItem('nivo-language',language);}catch{}
+  // Weicher Übergang: die Seite blendet kurz zum neuen Text über (View Transition); ohne Unterstützung oder bei reduzierter Bewegung sofort.
+  const soft=document.startViewTransition&&!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  if(soft){try{document.startViewTransition(update);return;}catch{}}
+  update();});
  window.NivoSiteLanguage={text,apply,get language(){return language;},get locale(){return language==='en'?'en-US':'de-DE';}};
  update();
  const observer=new MutationObserver(records=>{for(const r of records){if(r.type==='characterData'){const n=r.target;if(n.parentElement&&!n.parentElement.closest('script,style,code,pre')){const next=translate(n,'text',n.textContent);if(n.textContent!==next)n.textContent=next;}}else if(r.type==='childList')apply(r.target.nodeType===1?r.target:r.target.parentElement);}});

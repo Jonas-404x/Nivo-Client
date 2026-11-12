@@ -1,51 +1,18 @@
-/* Product captures, lightbox, restrained motion */
-
-/* Keep the screenshot's resting angle independent of its entrance animation. */
-.hero .product-stage {
-  width: 108%;
-  margin-left: -2%;
-}
-
-.hero .product-screenshot {
-  transform: perspective(1400px) rotateY(-9deg) rotateZ(2deg);
-  transform-origin: center;
-}
-
-.hero .product-screenshot:hover {
-  transform: perspective(1400px) rotateY(-6deg) rotateZ(1.5deg) translateY(-3px);
-}
-
-@media (min-width: 901px) and (max-width: 1500px) {
-  .hero .product-stage {
-    width: 100%;
-    margin-left: 0;
-  }
-}
-
-@media (max-width: 900px) {
-  .hero .product-stage {
-    width: 100%;
-    margin-left: 0;
-  }
-  .hero .product-screenshot,
-  .hero .product-screenshot:hover {
-    transform: perspective(1400px) rotateY(-3deg) rotateZ(1deg);
-  }
-}
+/* Produktaufnahmen, Lightbox und ruhige Bewegung */
 
 .product-screenshot {
   display: block;
   width: 100%;
   padding: 0;
   overflow: hidden;
-  border: 1px solid var(--glass-border);
-  border-radius: 18px;
-  background: rgba(12, 15, 22, 0.9);
-  box-shadow: var(--shadow-deep), 0 0 40px rgba(74, 137, 255, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--frame-line, rgba(255, 255, 255, 0.14));
+  border-radius: 24px;
+  background: #0a0d14;
+  box-shadow: var(--frame-shadow, 0 60px 140px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.03), inset 0 1px 0 rgba(255, 255, 255, 0.1));
   cursor: zoom-in;
   color: inherit;
   text-align: inherit;
-  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+  transition: transform 260ms ease, border-color 220ms ease, box-shadow 220ms ease;
 }
 
 .product-screenshot img {
@@ -55,23 +22,24 @@
 }
 
 .product-screenshot:hover {
-  border-color: rgba(74, 137, 255, 0.4);
-  box-shadow: var(--shadow-deep), 0 0 48px rgba(74, 137, 255, 0.16);
-  transform: translateY(-3px);
+  transform: translateY(-4px);
+  border-color: rgba(156, 196, 255, 0.4);
+  box-shadow: 0 70px 150px rgba(0, 0, 0, 0.72), 0 0 100px rgba(106, 155, 255, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
 .image-disclosure {
   display: block;
-  margin: 10px 0 0;
-  font-size: 11px;
+  margin: 14px 0 0;
+  text-align: center;
+  font-size: 0.8125rem;
   line-height: 1.55;
-  color: #6f7884;
+  color: var(--text-soft);
 }
 
 .product-capture {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   margin: 0;
   animation: capture-fade 200ms ease-out;
 }
@@ -82,14 +50,14 @@
   padding: 0;
   overflow: hidden;
   border: 0;
-  border-radius: 12px;
+  border-radius: 16px;
   background: none;
   cursor: zoom-in;
 }
 
 .product-capture figcaption {
   margin: 0;
-  font-size: 12px;
+  font-size: 0.9375rem;
   line-height: 1.55;
   color: var(--text-muted);
 }
@@ -99,7 +67,7 @@
   position: relative;
   aspect-ratio: var(--capture-ratio, 1.5);
   overflow: hidden;
-  border-radius: 12px;
+  border-radius: 16px;
 }
 
 .product-capture .capture-enlarge img,
@@ -116,12 +84,8 @@
 }
 
 @keyframes capture-fade {
-  from {
-    opacity: 0.35;
-  }
-  to {
-    opacity: 1;
-  }
+  from { opacity: 0.35; }
+  to { opacity: 1; }
 }
 
 .screenshot-lightbox {
@@ -132,31 +96,23 @@
   max-width: 96vw;
   max-height: 94vh;
   margin: auto;
-  padding: 44px 14px 14px;
+  padding: 48px 16px 16px;
   overflow: auto;
-  border-radius: 18px;
-  border: 1px solid var(--glass-border);
-  background: rgba(11, 13, 18, 0.94);
+  border-radius: 24px;
+  border: 1px solid var(--line-strong);
+  background: rgba(8, 10, 15, 0.96);
   color: #c8d0d9;
   box-shadow: var(--shadow-deep);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
   animation: lightbox-in 180ms ease-out;
 }
 
 @keyframes lightbox-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px) scale(0.985);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+  from { opacity: 0; transform: translateY(8px) scale(0.985); }
+  to { opacity: 1; transform: none; }
 }
 
 .screenshot-lightbox::backdrop {
-  background: rgba(0, 0, 0, 0.78);
+  background: rgba(0, 0, 0, 0.82);
   backdrop-filter: blur(10px);
 }
 
@@ -165,12 +121,12 @@
   width: 100%;
   max-height: calc(90vh - 105px);
   object-fit: contain;
-  border-radius: 10px;
+  border-radius: 12px;
 }
 
 .screenshot-lightbox p {
-  margin: 12px 4px 0;
-  font-size: 12px;
+  margin: 14px 4px 0;
+  font-size: 0.875rem;
   line-height: 1.55;
 }
 
@@ -178,13 +134,13 @@
   position: absolute;
   top: 8px;
   right: 12px;
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   border: 0;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.08);
-  color: white;
-  font-size: 22px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 1.375rem;
   cursor: pointer;
 }
 
@@ -194,25 +150,36 @@
 }
 
 .support-email {
-  font-size: 12px;
-  color: #9eb0c8;
+  font-size: 0.875rem;
+  color: var(--text-muted);
   text-decoration: underline;
 }
 
-@media (max-width: 900px) {
-  .product-screenshot:hover {
-    transform: none;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .product-capture {
-    animation: none;
-  }
-
+  .product-capture { animation: none; }
   .product-screenshot,
-  .product-screenshot:hover {
-    transition: none;
-    transform: none;
-  }
+  .product-screenshot:hover { transition: none; transform: none; }
+  .screenshot-lightbox { animation: none; }
 }
+
+/* Hell: Rahmen und Schatten der Produktbilder */
+:root[data-theme="light"] { --frame-line: rgba(11, 14, 21, 0.14); --frame-shadow: 0 40px 100px rgba(30, 40, 70, 0.22), 0 0 0 1px rgba(11, 14, 21, 0.04); }
+:root[data-theme="light"] .product-screenshot:hover { box-shadow: 0 50px 110px rgba(30, 40, 70, 0.28), 0 0 80px rgba(43, 98, 230, 0.12); border-color: rgba(43, 98, 230, 0.4); }
+
+/* Große Ansicht: Pfeile, Zähler */
+.lightbox-nav { position: absolute; top: 50%; z-index: 2; display: grid; place-items: center; width: 48px; height: 48px; margin-top: -24px; padding: 0; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 50%; background: rgba(10, 13, 20, 0.72); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: #fff; cursor: pointer; transition: background 160ms ease, transform 160ms ease; }
+.lightbox-nav:hover { background: rgba(40, 48, 66, 0.9); }
+.lightbox-nav:active { transform: scale(0.94); }
+.lightbox-nav svg { width: 22px; height: 22px; }
+.lightbox-prev { left: 22px; }
+.lightbox-next { right: 22px; }
+.lightbox-nav:focus-visible, .lightbox-close:focus-visible { outline: 2px solid #9dc0ff; outline-offset: 2px; }
+.lightbox-count { position: absolute; top: 18px; left: 22px; font-size: 0.8125rem; font-weight: 650; letter-spacing: 0.08em; font-variant-numeric: tabular-nums; color: #aab4c6; }
+@media (max-width: 40em) {
+  .lightbox-nav { top: auto; bottom: 14px; margin-top: 0; width: 44px; height: 44px; }
+  .lightbox-prev { left: 14px; }
+  .lightbox-next { right: 14px; }
+  .screenshot-lightbox { padding-bottom: 70px; }
+}
+@media (prefers-reduced-motion: reduce) { .lightbox-nav { transition: none; } }
+@media (prefers-reduced-transparency: reduce) { .lightbox-nav { backdrop-filter: none; background: #0a0d14; } }

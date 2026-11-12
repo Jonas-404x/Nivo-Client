@@ -90,3 +90,45 @@ window.NivoLegalTranslations.push(...[
     "The in-game Nivo menu shows the launcher version again."
   ]
 ]);
+
+// H5 website translations (premium redesign preview)
+window.NivoLegalTranslations.push(...[
+  ["So startest du in drei Schritten", "Get started in three steps"],
+  ["Installer laden", "Download the installer"],
+  ["Der kleine Starter lädt die aktuelle Version und prüft ihre Update-Signatur.", "The small starter downloads the latest version and checks its update signature."],
+  ["Setup öffnen", "Open setup"],
+  ["Der Assistent führt dich durch die Installation.", "The wizard guides you through the installation."],
+  ["Anmelden und spielen", "Sign in and play"],
+  ["Melde dich mit deinem Microsoft-Konto an und starte deine erste Instanz.", "Sign in with your Microsoft account and launch your first instance."]
+]);
+
+// H6 website translations (theme switch, news timeline, lightbox)
+window.NivoLegalTranslations.push(...[
+  ["Neuigkeiten", "News"],
+  ["NEUIGKEITEN", "NEWS"],
+  ["Was ist neu?", "What’s new?"],
+  ["Update für Update.", "Update by update."],
+  ["Die letzten Windows-Updates im Überblick.", "The latest Windows updates at a glance."],
+  ["Aktuell", "Latest"],
+  ["Helles Design aktivieren", "Switch to light mode"],
+  ["Dunkles Design aktivieren", "Switch to dark mode"],
+  ["Vorheriger Screenshot", "Previous screenshot"],
+  ["Nächster Screenshot", "Next screenshot"],
+  ["Weiterspielen startet deine zuletzt gespielte Instanz direkt.", "Continue playing starts your most recently played instance directly."],
+  ["Dein Überblick zeigt lokale Spielzeit, Spielsitzungen und Instanzen.", "Your overview shows local playtime, play sessions and instances."],
+  ["Einheitliche halbtransparente Inhaltsflächen und klarere Schalter in allen Farbschemata.", "Consistent semi-transparent content panels and clearer switches in every color scheme."],
+  ["Instanzen per Code teilen und als neue lokale Instanz importieren.", "Share instances with a code and import them as a new local instance."],
+  ["Optionaler eingeschränkter Servermodus für ausgewählte Nivo-Funktionen.", "Optional restricted server mode for selected Nivo features."],
+  ["Fremde Capes ausblenden, einzelne Spieler blockieren und hochgeladene Capes melden.", "Hide other players’ capes, block individual players and report uploaded capes."],
+  ["Website auf Deutsch und Englisch mit automatischer Sprachwahl und manuellem Umschalter.", "Website in German and English with automatic language detection and a manual switch."],
+  ["Farbschema-Auswahl mit sauberem Layout, auch in schmaleren Fenstern.", "Color scheme picker with a clean layout, also in narrower windows."],
+  ["Instanz-Tabs wieder mit dezenter Unterstreichung statt eckiger Kästen.", "Instance tabs with a subtle underline again instead of boxy frames."],
+  ["Glatte Hintergrund-Transparenz ohne künstliche Körnung und zusätzliche dunkle Schicht.", "Smooth background transparency without artificial grain or an extra dark layer."],
+  ["OLED-Design mit schwarzen Flächen und dezenten Akzentfarben.", "OLED theme with black surfaces and subtle accent colors."],
+  ["Dunkel, Hell, OLED und System-Design mit unabhängiger Transparenz und direkter Vorschau.", "Dark, light, OLED and system themes with independent transparency and a live preview."],
+  ["Sechs Akzentfarben für die Oberfläche und überarbeitete Einrichtung mit freiwilligen Zusatzstatistiken.", "Six accent colors for the interface and a reworked setup with optional extra statistics."],
+  ["Checkboxen über ihre Beschriftung bedienen; bereits bestätigte Bedingungen werden beim erneuten Einrichten ausgeblendet.", "Operate checkboxes through their labels; terms you already accepted are hidden when you set up again."],
+  ["Deutsch und Englisch im Launcher und Nivo-Menü auswählen.", "Choose German or English in the launcher and the Nivo menu."],
+  ["Einheitlich animierte ausklappbare Bereiche mit drehendem Pfeil.", "Consistently animated expandable sections with a rotating arrow."],
+  ["Kleiner Linux-Download im Website-Kopf mit Auswahl zwischen Debian-Paket und AppImage.", "Small Linux download in the website header with a choice between a Debian package and an AppImage."]
+]);
