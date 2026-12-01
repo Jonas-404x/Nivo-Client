@@ -132,3 +132,39 @@ window.NivoLegalTranslations.push(...[
   ["Einheitlich animierte ausklappbare Bereiche mit drehendem Pfeil.", "Consistently animated expandable sections with a rotating arrow."],
   ["Kleiner Linux-Download im Website-Kopf mit Auswahl zwischen Debian-Paket und AppImage.", "Small Linux download in the website header with a choice between a Debian package and an AppImage."]
 ]);
+
+// 0.9.0 release translations
+window.NivoLegalTranslations.push(...[
+  [
+    "Riesiges Update: komplett neues, ruhigeres Design mit sanften Seitenübergängen.",
+    "Huge update: a completely new, calmer design with smooth page transitions."
+  ],
+  [
+    "Neue Einrichtung mit Skin-Vorschau, Namensstil und Willkommens-Animation.",
+    "New setup with skin preview, name style and a welcome animation."
+  ],
+  [
+    "Schnellsuche mit Strg+K für Instanzen, Inhalte und Einstellungen.",
+    "Quick search with Ctrl+K for instances, content and settings."
+  ],
+  [
+    "Spielstart mit Fortschritt im Knopf, Stopp-Knopf und Startprüfung für unpassende Mods.",
+    "Launch progress in the button, a stop button and a pre-launch check for incompatible mods."
+  ],
+  [
+    "Neues Nivo-Menü im Spiel mit Launcher-Akzentfarbe, flüssigem Scrollen und Zurück-Knopf.",
+    "New in-game Nivo menu with the launcher accent colour, smooth scrolling and a back button."
+  ],
+  [
+    "HUD-Presets im Spiel per Ziffernblock 1–5 laden.",
+    "Load HUD presets in game with numpad 1–5."
+  ],
+  [
+    "Dialoge schützen deine Eingaben vor versehentlichem Danebenklicken.",
+    "Dialogs protect your input from accidental clicks outside."
+  ],
+  [
+    "Mods entdecken mit Platzhaltern beim Laden und weichem Blättern.",
+    "Discover mods with loading placeholders and smooth paging."
+  ]
+]);

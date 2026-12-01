@@ -1,13 +1,13 @@
-const captureCrops={"instance-082.png":{"w":1544,"h":1018,"x":0,"y":0,"cw":1544,"ch":1018},"mods-082.png":{"w":1536,"h":1024,"x":0,"y":1,"cw":1536,"ch":1004},"essentials-082.png":{"w":1542,"h":1020,"x":0,"y":0,"cw":1542,"ch":1020},"banner-082.png":{"w":1530,"h":1028,"x":28,"y":33,"cw":1475,"ch":947},"ingame-082.png":{"w":2550,"h":1436,"x":0,"y":0,"cw":2550,"ch":1436},"profile-082.png":{"w":1671,"h":941,"x":0,"y":0,"cw":1671,"ch":941}};
+const captureCrops={"ingame-090.png":{"w":2559,"h":1439,"x":0,"y":0,"cw":2559,"ch":1439},"mods-090.png":{"w":1441,"h":941,"x":0,"y":0,"cw":1441,"ch":941},"banner-090.png":{"w":1548,"h":1016,"x":0,"y":0,"cw":1548,"ch":1016},"essentials-090.png":{"w":1441,"h":936,"x":0,"y":0,"cw":1441,"ch":936},"name-090.png":{"w":1550,"h":1015,"x":0,"y":0,"cw":1550,"ch":1015},"instance-090.png":{"w":1549,"h":1015,"x":0,"y":0,"cw":1549,"ch":1015}};
 const cropStyle=(image)=>{const c=captureCrops[image];return c?`--capture-ratio:${c.cw/c.ch};--image-scale:${c.w/c.cw*100}%;--image-x:${-c.x/c.cw*100}%;--image-y:${-c.y/c.ch*100}%;`:'';};
 const capture=(image,caption)=>`<figure class="product-capture"><button type="button" class="capture-enlarge" style="${cropStyle(image)}" data-enlarge aria-label="Screenshot vergrößern"><img src="/assets/${image}" alt="${caption}" loading="lazy"></button><figcaption>${caption}</figcaption><small class="image-disclosure">Einige Screenshots wurden mit KI bearbeitet, um persönliche Daten zu anonymisieren.</small></figure>`;
 const featureContent = {
- instances:{breadcrumb:"BIBLIOTHEK / INSTANZEN",footer:"Eigene Minecraft-Versionen und getrennte Mods.",html:capture("instance-082.png","Echte Instanzansicht mit neutralen Beispieldaten.")},
- mods:{breadcrumb:"INHALTE / MODRINTH",footer:"Passend zu Minecraft-Version und Modloader.",html:capture("mods-082.png","Mods direkt im Launcher entdecken und installieren.")},
- essentials:{breadcrumb:"INSTANZEN / NIVO ESSENTIALS",footer:"Optionales Mod-Paket und eigene Mod-Presets.",html:capture("essentials-082.png","Nivo Essentials bei der Instanzerstellung auswählen.")},
- banners:{breadcrumb:"PROFIL / BANNER",footer:"Eigene Bilder hochladen. Andere Nivo-Spieler sehen dein Cape.",html:capture("banner-082.png","Lade dein eigenes Bild hoch und trage es als Cape. Alle anderen Spieler mit passendem Nivo Client sehen dein ausgewähltes Banner nach dem automatischen Profilabgleich.")},
- profile:{breadcrumb:"MINECRAFT / DEIN NAME",footer:"Name, Chat und Tab-Vorschau mit eigenen Farben.",html:capture("profile-082.png","Namensdesign mit Farbverlauf, Kontur und Schatten anpassen.")},
- ingame:{breadcrumb:"MINECRAFT / NIVO-MENÜ",footer:"Mit Right Shift öffnen. Fabric 26.3, 26.2 und 1.21.11.",html:capture("ingame-082.png","Das überarbeitete Nivo-Menü direkt im Spiel.")}
+ instances:{breadcrumb:"BIBLIOTHEK / INSTANZEN",footer:"Eigene Minecraft-Versionen und getrennte Mods.",html:capture("instance-090.png","Echte Instanzansicht mit neutralen Beispieldaten.")},
+ mods:{breadcrumb:"INHALTE / MODRINTH",footer:"Passend zu Minecraft-Version und Modloader.",html:capture("mods-090.png","Mods direkt im Launcher entdecken und installieren.")},
+ essentials:{breadcrumb:"INSTANZEN / NIVO ESSENTIALS",footer:"Optionales Mod-Paket und eigene Mod-Presets.",html:capture("essentials-090.png","Nivo Essentials bei der Instanzerstellung auswählen.")},
+ banners:{breadcrumb:"PROFIL / BANNER",footer:"Eigene Bilder hochladen. Andere Nivo-Spieler sehen dein Cape.",html:capture("banner-090.png","Lade dein eigenes Bild hoch und trage es als Cape. Alle anderen Spieler mit passendem Nivo Client sehen dein ausgewähltes Banner nach dem automatischen Profilabgleich.")},
+ profile:{breadcrumb:"MINECRAFT / DEIN NAME",footer:"Name, Chat und Tab-Vorschau mit eigenen Farben.",html:capture("name-090.png","Namensdesign mit Farbverlauf, Kontur und Schatten anpassen.")},
+ ingame:{breadcrumb:"MINECRAFT / NIVO-MENÜ",footer:"Mit Right Shift öffnen. Fabric 26.3, 26.2 und 1.21.11.",html:capture("ingame-090.png","Das überarbeitete Nivo-Menü direkt im Spiel.")}
 };
 
 const tabs = [...document.querySelectorAll("[data-feature]")];
@@ -310,7 +310,7 @@ let screenshotTrigger;
 let lightboxScrollY=0;
 // Alle Screenshots in Reihenfolge der Funktionen: Pfeiltasten und Pfeil-Schaltflächen blättern darin.
 const gallery=[
- {file:'launcher-overview-081.png',ratio:1.5,alt:'Nivo Launcher mit Instanzen, Modsuche, Banner, Skins und Cosmetics. Beispieldaten statt privater Kontonamen.'},
+ {file:'launcher-overview-090.png',ratio:1.539,alt:'Nivo Launcher mit Instanzen, Modsuche, Banner, Skins und Cosmetics. Beispieldaten statt privater Kontonamen.'},
  ...['instances','mods','essentials','banners','profile','ingame'].map(key=>{
   const file=featureContent[key].html.match(/assets\/([^"]+)"/)[1];
   return {file,alt:featureContent[key].html.match(/alt="([^"]+)"/)[1],style:cropStyle(file)};
@@ -373,7 +373,8 @@ lightbox?.addEventListener('close',()=>{
  document.body.style.top='';
  document.body.style.left='';
  document.body.style.right='';
- window.scrollTo(0,lightboxScrollY);
+ // Restore instantly: html has smooth scrolling, which would visibly glide back from the top.
+ window.scrollTo({top:lightboxScrollY,left:0,behavior:'instant'});
  screenshotTrigger?.focus({preventScroll:true});
 });
 
