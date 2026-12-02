@@ -168,3 +168,22 @@ window.NivoLegalTranslations.push(...[
     "Discover mods with loading placeholders and smooth paging."
   ]
 ]);
+// 0.9.1 release translations
+window.NivoLegalTranslations.push(...[
+  [
+    "Neue Einstellungen: Startbereich wählen, Wochenstatistik ausblenden und Launcher beim Spielstart minimieren.",
+    "New settings: choose the start area, hide weekly stats and minimize the launcher when the game starts."
+  ],
+  [
+    "Versionsauswahl klappt direkt am Feld auf, mit sanfter Animation und ohne verrutschenden Dialog.",
+    "The version picker opens right at the field, with a smooth animation and without shifting the dialog."
+  ],
+  [
+    "Namensstil: Die Leiste mit Übernehmen und Zurücksetzen erscheint nur noch, wenn es etwas zu speichern gibt.",
+    "Name style: the Apply and Reset bar only appears when there is something to save."
+  ],
+  [
+    "Neue Bilder auf der Website.",
+    "New pictures on the website."
+  ]
+]);
