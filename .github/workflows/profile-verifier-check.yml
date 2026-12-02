@@ -1,0 +1,31 @@
+name: Check profile verifier
+
+# Keeps the free verifier project in use and fails visibly when online profiles cannot log in.
+# Uses only a one-time challenge for a placeholder account; no Minecraft or Nivo credentials.
+on:
+  schedule:
+    - cron: "17 6 * * 1,4"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Challenge and verify round trip
+        run: |
+          set -euo pipefail
+          base=https://nivo-api.jonasneubauer94.workers.dev
+          challenge=$(curl -fsS -m 20 -X POST -H 'Content-Type: application/json' \
+            -d '{"uuid":"00000000000000000000000000000001","username":"_x_1_x_"}' "$base/v1/challenge" | jq -r .challenge)
+          body=$(curl -sS -m 30 -X POST -H 'Content-Type: application/json' \
+            -d "{\"challenge\":\"$challenge\"}" "$base/v1/verify")
+          echo "$body"
+          # Without a real Minecraft join the verifier must answer "not joined" (upstream 204).
+          test "$(echo "$body" | jq -r .upstreamStatus)" = "204" || {
+            echo "::error::Minecraft-Pruefung ueber Supabase nicht erreichbar. Supabase-Projekt 'Nivo' im Dashboard fortsetzen (Resume project)."
+            exit 1
+          }

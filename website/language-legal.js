@@ -187,3 +187,22 @@ window.NivoLegalTranslations.push(...[
     "New pictures on the website."
   ]
 ]);
+// 0.9.2 release translations
+window.NivoLegalTranslations.push(...[
+  [
+    "Namen im Nivo-Stil jetzt auch in Todes- und Systemnachrichten im Chat.",
+    "Names in Nivo style now also appear in death and system messages in chat."
+  ],
+  [
+    "Online-Profile (Name, Banner, Cosmetics) sind zwischen Spielern wieder sichtbar; die Prüfung wird jetzt regelmäßig überwacht.",
+    "Online profiles (name, banner, cosmetics) are visible between players again; the check is now monitored regularly."
+  ],
+  [
+    "Sanftere Startanimation: Der Start-Knopf wird ruhig zu „Läuft“, der Stopp-Knopf gleitet herein.",
+    "Smoother start animation: the start button calmly turns into “Running” and the stop button slides in."
+  ],
+  [
+    "Animiertes Profilbild im Bereich „Über Nivo“.",
+    "Animated profile picture in “About Nivo”."
+  ]
+]);
